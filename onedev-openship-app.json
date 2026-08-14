@@ -1,0 +1,58 @@
+{
+  "$schema": "https://openship.io/app.schema.json",
+  "available": true,
+  "id": "onedev",
+  "name": "OneDev",
+  "description": "Self-hosted Git server with code review, CI/CD, packages, and project management.",
+  "kind": "template",
+  "logo": "git",
+  "category": "other",
+  "tags": [
+    "git",
+    "devops",
+    "ci-cd",
+    "developer"
+  ],
+  "framework": "docker-compose",
+  "services": [
+    {
+      "name": "onedev",
+      "image": "1dev/server",
+      "exposedPort": 6610,
+      "exposed": true,
+      "volumes": [
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "onedev-data:/opt/onedev"
+      ],
+      "restart": "always"
+    }
+  ],
+  "endpoints": [
+    {
+      "service": "onedev",
+      "port": 6610,
+      "label": "OneDev Web UI",
+      "kind": "http",
+      "required": true,
+      "scope": "public",
+      "defaultMode": "domain",
+      "allowedModes": [
+        "domain",
+        "port"
+      ]
+    }
+  ],
+  "connection": {
+    "title": "OneDev",
+    "description": "Open the OneDev web interface and complete the first-run administrator setup.",
+    "outputs": [
+      {
+        "id": "dashboard",
+        "label": "Web UI",
+        "source": "publicUrl:onedev",
+        "kind": "url",
+        "recommended": true
+      }
+    ]
+  }
+}
