@@ -1,6 +1,6 @@
 services:
   onedev:
-    image: 1dev/server
+    image: 1dev/server:16.5.12
     restart: always
     ports:
       - "6610:6610"
